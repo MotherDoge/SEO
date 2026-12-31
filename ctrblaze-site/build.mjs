@@ -1,12 +1,16 @@
 // Builds ctrblaze.com into dist/. No dependencies: `node build.mjs`
 // --noindex  staging copy that search engines should skip
 // --files    link to index.html files directly (for opening from disk)
-import { mkdirSync, writeFileSync, cpSync, rmSync } from 'node:fs';
+import { mkdirSync, writeFileSync, readFileSync, readdirSync, cpSync, rmSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const out = join(root, 'dist');
+// The server caches CSS and JS, so their links carry a version that changes when they do
+const CODE = readdirSync(join(root, 'static')).filter(f => /\.(css|js)$/.test(f)).sort();
+const V = '?v=' + createHash('sha256').update(CODE.map(f => readFileSync(join(root, 'static', f))).join('')).digest('hex').slice(0, 8);
 const NOINDEX = process.argv.includes('--noindex');
 const FILES = process.argv.includes('--files');
 const SITE = 'https://ctrblaze.com/';
@@ -91,7 +95,7 @@ const blitzMail = `<a class="btn lem" href="mailto:hello@ctrblaze.com?subject=Te
 
 function page({ path, title, desc, body, depth, current = '', index = true, script = false, module = false, crumbs = null }) {
   const L = p => link(depth, p);
-  const asset = p => (depth ? '../'.repeat(depth) : '') + p;
+  const asset = p => (depth ? '../'.repeat(depth) : '') + p + (/\.(css|js)$/.test(p) ? V : '');
   const nav = [['tools/', 'Tools'], ['search-blitz/', 'Search Blitz'], ['work/', 'Work'], ['#contact', 'Contact']]
     .map(([h, n]) => `<a href="${h[0] === '#' ? h : L(h)}"${h === current ? ' aria-current="page"' : ''}>${n}</a>`).join('');
   const ld = [];
@@ -200,6 +204,7 @@ pages.push({
 /* ---------- write ---------- */
 rmSync(out, { recursive: true, force: true });
 cpSync(join(root, 'static'), out, { recursive: true });
+for (const f of CODE.filter(f => f.endsWith('.js') && f !== 'three.min.js')) writeFileSync(join(out, f), readFileSync(join(out, f), 'utf8').replace(/'(\.\/[\w.-]+\.js)'/g, `'$1${V}'`));
 for (const p of pages) {
   const dir = join(out, p.path);
   mkdirSync(dir, { recursive: true });
