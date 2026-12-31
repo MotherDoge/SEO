@@ -10,6 +10,7 @@ const out = join(root, 'dist');
 const NOINDEX = process.argv.includes('--noindex');
 const FILES = process.argv.includes('--files');
 const SITE = 'https://ctrblaze.com/';
+const CALL = 'https://calendly.com/ctrblaze/first';
 const REPO = 'https://github.com/MotherDoge/SEO/tree/main/';
 
 // Set this to true once the game is in static/search-blitz-game/
@@ -120,7 +121,7 @@ ${ld.length ? `<script type="application/ld+json">${JSON.stringify({ '@context':
 ${sprite}
 ${body(L, `<nav class="w" aria-label="Main"><a class="logo" href="${L('')}" aria-label="CTR Blaze home">${logo}</a>${nav}</nav>`)}
 <footer id="contact"><div class="w"><h2>Say hello</h2>
-<div class="ways"><a href="mailto:hello@ctrblaze.com">hello@ctrblaze.com</a><a href="https://wa.me/12179543811">WhatsApp +1 217 954 3811</a></div>
+<div class="ways"><a href="mailto:hello@ctrblaze.com">hello@ctrblaze.com</a><a href="https://wa.me/12179543811">WhatsApp +1 217 954 3811</a><a href="${CALL}">Book a call</a></div>
 <div class="foot"><span>© 2026 CTR Blaze, built by Rahul Joseph</span><a href="https://github.com/MotherDoge/SEO">GitHub</a><a href="https://www.linkedin.com/in/rahul-v-j/">LinkedIn</a></div></div></footer>
 ${script ? `<script src="${asset('snippet.js')}"></script>` : ''}
 </body>
@@ -143,7 +144,7 @@ pages.push({
 <section class="w sec" id="tools"><h2>Tools for the slow parts of an audit</h2><p class="lede">Schema Architect runs in your browser. The others are on GitHub to run yourself.</p>
 <div class="grid">${tools.map(t => card(t, L)).join('\n')}</div><p class="note">The results shown are examples, not real sites.</p></section>
 <div class="w"><section class="blitz" id="search-blitz"><div><h2>Search Blitz</h2><p class="lede">A game for learning how search works. ${BLITZ_READY ? 'Play it in your browser.' : 'It\'s moving to this site now.'}</p>${BLITZ_READY ? `<a class="btn lem" href="${L('search-blitz/')}">Play Search Blitz</a>` : blitzMail}</div>${blitzBox}</section></div>
-<section class="w sec" id="consulting"><div class="cons"><div><h2>Need a person, not a tool?</h2><p class="lede">I'm Rahul Joseph. I take on a few search projects, from one-off audits to ongoing work with your team.</p><a class="btn" href="#contact">Talk about a project</a></div>
+<section class="w sec" id="consulting"><div class="cons"><div><h2>Need a person, not a tool?</h2><p class="lede">I'm Rahul Joseph. I take on a few search projects, from one-off audits to ongoing work with your team.</p><a class="btn" href="${CALL}">Book a 15-minute call</a></div>
 <dl><div><dt>SEO for large sites</dt><dd>Audits and roadmaps, including for sites with more than 500,000 pages.</dd></div><div><dt>SEO for startups</dt><dd>A plan that fits the budget you have and the customers you want first.</dd></div><div><dt>Redesigns and migrations</dt><dd>A new site or platform, planned to protect your search traffic.</dd></div><div><dt>Analytics</dt><dd>Google Analytics 4, Tag Manager and Looker Studio, set up around the numbers you act on.</dd></div><div><dt>App stores and paid search</dt><dd>App listing optimization, and search ads that cover you while SEO builds.</dd></div></dl></div>
 <div class="who">Past work includes<ul class="names">${clients.map(c => `<li>${c}</li>`).join('')}</ul></div>
 <div class="faq"><div><h3>What do you charge?</h3><p>It depends on how strong your competitors are, how much of the market you're after, and whether you need advice or hands-on work. An audit comes first, so the quote is based on your site.</p></div><div><h3>When will we see results?</h3><p>Paid search can bring visits right away. SEO takes longer, and longest in crowded industries.</p></div><div><h3>Can we turn off ads once SEO starts?</h3><p>Not at first. Ads bring visits while SEO builds. Cut back once your unpaid results hold up on the same searches.</p></div><div><h3>How do you handle a site with hundreds of thousands of pages?</h3><p>By template, not by page. Fix the pattern once with engineering, and every page built on it improves.</p></div></div>
@@ -188,7 +189,7 @@ pages.push({
   path: 'work/', depth: 1, current: 'work/', index: false,
   title: 'Search and website projects | CTR Blaze',
   desc: 'Companies CTR Blaze has worked with on search, websites and analytics.',
-  body: (L, nav) => `${nav}<main id="main" class="w page"><h1>Past work</h1><p class="lede" style="margin-top:14px">Companies I have worked with on search, websites and analytics.</p><ul class="names" style="margin:34px 0;font-size:clamp(30px,4.4vw,50px);line-height:1.25">${clients.map(c => `<li>${c}</li>`).join('')}</ul><a class="btn" href="#contact">Ask about a project</a></main>`,
+  body: (L, nav) => `${nav}<main id="main" class="w page"><h1>Past work</h1><p class="lede" style="margin-top:14px">Companies I have worked with on search, websites and analytics.</p><ul class="names" style="margin:34px 0;font-size:clamp(30px,4.4vw,50px);line-height:1.25">${clients.map(c => `<li>${c}</li>`).join('')}</ul><a class="btn" href="${CALL}">Book a 15-minute call</a></main>`,
 });
 
 /* ---------- write ---------- */
@@ -220,6 +221,10 @@ RewriteRule ^contact/?$ /#contact [R=301,L,NE]
 RewriteRule ^portfolio(/.*)?$ /work/ [R=301,L]
 RewriteRule ^enterprise-seo-conusltants-mpg-city-of-mpg-state-name/?$ / [R=301,L]
 RewriteRule ^(sitemap_index|page-sitemap|elemenfolio-sitemap)\\.xml$ /sitemap.xml [R=301,L]
+
+# Generated Illinois city pages: gone for good
+RewriteRule ^il(/.*)?$ - [G,L]
+RewriteRule ^mpg-sitemap-il-cities\\.xml$ - [G,L]
 `);
 }
 console.log(`Built ${pages.length + 1} pages into dist/`);

@@ -15,6 +15,8 @@ Actions > Deploy ctrblaze.com home site > Run workflow.
 3. Run `live`.
 4. Submit https://ctrblaze.com/sitemap.xml in Search Console.
 
+The live deploy only replaces `.htaccess`, `404.html` and `robots.txt`, and adds the new pages. Other folders in `public_html` (client demos and the tools) stay as they are.
+
 To go back, restore `.htaccess` and delete `index.html` from `public_html`.
 
 ## Add Search Blitz
