@@ -24,10 +24,10 @@ t.addEventListener('input', () => { draw(); try { localStorage.setItem(KEY, t.va
 $('swap').addEventListener('click', () => { t.value = read().over ? 'Best Running Shoes for Flat Feet, Tested by Runners' : start; draw(); try { localStorage.removeItem(KEY); } catch (e) {} });
 draw(); addEventListener('resize', () => { t.style.height = 'auto'; t.style.height = t.scrollHeight + 4 + 'px'; });
 
-const gl = (() => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch (e) { return false; } })();
-if (gl && !navigator.connection?.saveData) {
+const root = document.documentElement;
+if (root.classList.contains('can3d')) {
   const soon = window.requestIdleCallback || (f => setTimeout(f, 200));
-  soon(async () => { try { const { default: hero } = await import('./hero-scene.js'); paint = hero($('scene'), read()); document.documentElement.classList.add('gl'); } catch (e) { console.warn('3D scene off:', e); } });
+  soon(async () => { try { const { default: hero } = await import('./hero-scene.js'); paint = hero($('scene'), read()); document.documentElement.classList.add('gl'); } catch (e) { root.classList.remove('can3d', 'gl'); console.warn('3D scene off:', e); } });
   const io = new IntersectionObserver(async e => { if (!e[0].isIntersecting) return; io.disconnect(); try { const { default: blitz } = await import('./blitz-scene.js'); blitz($('keys')); $('keys').addEventListener('blitz', () => { $('hint').textContent = 'That\'s the spirit. Save it for the game.'; }); document.documentElement.classList.add('gl-keys'); } catch (x) { console.warn('3D keys off:', x); } }, { rootMargin: '300px' });
   io.observe($('search-blitz'));
 }

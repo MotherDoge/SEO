@@ -113,7 +113,7 @@ ${index && !NOINDEX ? `<link rel="canonical" href="${SITE + path}">` : '<meta na
 <meta property="og:description" content="${desc}">
 <link rel="icon" href="${asset('favicon.svg')}" type="image/svg+xml">
 <link rel="preload" href="${asset('fonts/barlow-semi-condensed-latin-700-normal.woff2')}" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${asset('style.css')}">
+<link rel="stylesheet" href="${asset('style.css')}">${module ? `<script>try{if(document.createElement("canvas").getContext("webgl2")&&!navigator.connection?.saveData)document.documentElement.classList.add("can3d")}catch(e){}</script>` : ''}
 ${ld.length ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': ld })}</script>` : ''}
 </head>
 <body>
