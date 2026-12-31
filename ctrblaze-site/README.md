@@ -3,7 +3,10 @@
 The home site: one main page, plus pages for each tool, Search Blitz and past work. Plain HTML and CSS with no dependencies.
 
 - `build.mjs`: all the text and page templates
-- `static/`: styles, fonts, icon and the snippet tester script
+- `static/`: styles, fonts, icon and scripts
+  - `home.js` runs the title test. It works on its own; the 3D is added on top when the browser supports it.
+  - `hero-scene.js` and `blitz-scene.js` are the 3D scenes, `world.js` holds what they share
+  - `three.min.js` is three r180, bundled with only the parts these scenes import
 
 Build it with `node build.mjs`. The result goes to `dist/`.
 

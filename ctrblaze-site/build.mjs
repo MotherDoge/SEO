@@ -89,7 +89,7 @@ const tester = `<div class="test">
 const blitzBox = `<div class="box" aria-hidden="true"><div><svg><use href="#mag"/></svg>search blitz<svg><use href="#mark"/></svg></div><div><svg><use href="#mag"/></svg>search blitz learning game</div><div><svg><use href="#mag"/></svg>search blitz ctr blaze</div><div><svg><use href="#mag"/></svg>search blitz by rahul joseph</div></div>`;
 const blitzMail = `<a class="btn lem" href="mailto:hello@ctrblaze.com?subject=Tell%20me%20when%20Search%20Blitz%20is%20live">Email me when it's live</a>`;
 
-function page({ path, title, desc, body, depth, current = '', index = true, script = false, crumbs = null }) {
+function page({ path, title, desc, body, depth, current = '', index = true, script = false, module = false, crumbs = null }) {
   const L = p => link(depth, p);
   const asset = p => (depth ? '../'.repeat(depth) : '') + p;
   const nav = [['tools/', 'Tools'], ['search-blitz/', 'Search Blitz'], ['work/', 'Work'], ['#contact', 'Contact']]
@@ -123,27 +123,32 @@ ${body(L, `<nav class="w" aria-label="Main"><a class="logo" href="${L('')}" aria
 <footer id="contact"><div class="w"><h2>Say hello</h2>
 <div class="ways"><a href="mailto:hello@ctrblaze.com">hello@ctrblaze.com</a><a href="https://wa.me/12179543811">WhatsApp +1 217 954 3811</a><a href="${CALL}">Book a call</a></div>
 <div class="foot"><span>© 2026 CTR Blaze, built by Rahul Joseph</span><a href="https://github.com/MotherDoge/SEO">GitHub</a><a href="https://www.linkedin.com/in/rahul-v-j/">LinkedIn</a></div></div></footer>
-${script ? `<script src="${asset('snippet.js')}"></script>` : ''}
+${script ? `<script src="${asset('snippet.js')}"></script>` : ''}${module ? `<script type="module" src="${asset('home.js')}"></script>` : ''}
 </body>
 </html>
 `;
 }
 
-const card = (t, L) => `<article class="tool ${t.tone}"><h3>${t.name}</h3><p>${t.short}</p><div class="go"><a href="${ext(t)}">${t.live ? 'Open the tool' : 'Get the code'}</a><a href="${L(`tools/${t.slug}/`)}" aria-label="How ${t.name} works">How it works</a></div>${t.ui}</article>`;
+const card = (t, L, h = 'h3') => `<article class="tool ${t.tone}"><${h}>${t.name}</${h}><p>${t.short}</p><div class="go"><a href="${ext(t)}">${t.live ? 'Open the tool' : 'Get the code'}</a><a href="${L(`tools/${t.slug}/`)}" aria-label="How it works: ${t.name}">How it works</a></div>${t.ui}</article>`;
 
 /* ---------- pages ---------- */
 const pages = [];
 
 pages.push({
-  path: '', depth: 0, script: true,
+  path: '', depth: 0, module: true,
   title: 'CTR Blaze: SEO tools and a game for learning search',
   desc: 'Test a search snippet, try free SEO tools and learn search by playing Search Blitz. Built by Rahul Joseph.',
-  body: (L, nav) => `<header class="hero">${nav}<div class="w txt"><h1>Get good at getting the click</h1><p class="lede">SEO tools you can use right now, and a game for learning how search works. Start by testing a search result.</p></div></header>
+  body: (L, nav) => `<header class="hero" id="top"><canvas id="scene" aria-hidden="true"></canvas>${nav}
+<div class="w lead"><h1>Get good at getting the click</h1><p class="lede">Google cuts titles that run too long. Type yours and watch the words you'd lose fall off.</p>
+<div class="try"><label for="title">Your page title</label><textarea id="title" rows="2" autocomplete="off" spellcheck="false">The Best Running Shoes for Flat Feet, Tested and Reviewed by Our Expert Team of Runners</textarea>
+<div class="flat"><span id="flat"></span><div id="meter"><i></i></div></div>
+<p class="said"><b id="fit"></b> <span id="lost"></span></p><span id="live" class="sr" aria-live="polite"></span>
+<div class="acts"><button class="btn" id="swap" type="button">Show one that fits</button><a class="more-l" href="${L('tools/snippet-tester/')}">Test the description too</a></div></div></div></header>
 <main id="main">
-<section class="w" aria-label="Search snippet tester">${tester}</section>
+<p class="w note">Google has <a href="https://developers.google.com/search/docs/appearance/title-link">no fixed title length</a> and trims to fit the screen. 580 pixels is a common desktop estimate, and Google can rewrite a title too.</p>
 <section class="w sec" id="tools"><h2>Tools for the slow parts of an audit</h2><p class="lede">Schema Architect runs in your browser. The others are on GitHub to run yourself.</p>
 <div class="grid">${tools.map(t => card(t, L)).join('\n')}</div><p class="note">The results shown are examples, not real sites.</p></section>
-<div class="w"><section class="blitz" id="search-blitz"><div><h2>Search Blitz</h2><p class="lede">A game for learning how search works. ${BLITZ_READY ? 'Play it in your browser.' : 'It\'s moving to this site now.'}</p>${BLITZ_READY ? `<a class="btn lem" href="${L('search-blitz/')}">Play Search Blitz</a>` : blitzMail}</div>${blitzBox}</section></div>
+<div class="w"><section class="blitz" id="search-blitz"><div><h2>Search Blitz</h2><p class="lede">A game for learning how search works. ${BLITZ_READY ? 'Play it in your browser.' : 'It\'s moving to this site now.'}</p>${BLITZ_READY ? `<a class="btn lem" href="${L('search-blitz/')}">Play Search Blitz</a>` : blitzMail}</div><div class="keys">${blitzBox}<canvas id="keys" role="img" aria-label="Five keys that spell BLITZ. Type or press them."></canvas><p id="hint">Press the keys, or type them.</p></div></section></div>
 <section class="w sec" id="consulting"><div class="cons"><div><h2>Need a person, not a tool?</h2><p class="lede">I'm Rahul Joseph. I take on a few search projects, from one-off audits to ongoing work with your team.</p><a class="btn" href="${CALL}">Book a 15-minute call</a></div>
 <dl><div><dt>SEO for large sites</dt><dd>Audits and roadmaps, including for sites with more than 500,000 pages.</dd></div><div><dt>SEO for startups</dt><dd>A plan that fits the budget you have and the customers you want first.</dd></div><div><dt>Redesigns and migrations</dt><dd>A new site or platform, planned to protect your search traffic.</dd></div><div><dt>Analytics</dt><dd>Google Analytics 4, Tag Manager and Looker Studio, set up around the numbers you act on.</dd></div><div><dt>App stores and paid search</dt><dd>App listing optimization, and search ads that cover you while SEO builds.</dd></div></dl></div>
 <div class="who">Past work includes<ul class="names">${clients.map(c => `<li>${c}</li>`).join('')}</ul></div>
@@ -156,7 +161,7 @@ pages.push({
   title: 'Free SEO tools for audits and content | CTR Blaze',
   desc: 'Five free tools: test a search snippet, audit schema, group URLs by template, compare raw and rendered HTML, and plan content.',
   crumbs: [['Home', ''], ['Tools', 'tools/']],
-  body: (L, nav) => `${nav}<main id="main" class="w page"><h1>Free SEO tools</h1><p class="lede" style="margin:14px 0 34px">Start with the <a href="${L('tools/snippet-tester/')}">search snippet tester</a>, or pick the part of an audit you're stuck on.</p><div class="grid">${tools.map(t => card(t, L)).join('\n')}</div><p class="note">The results shown are examples, not real sites.</p></main>`,
+  body: (L, nav) => `${nav}<main id="main" class="w page"><h1>Free SEO tools</h1><p class="lede" style="margin:14px 0 34px">Start with the <a href="${L('tools/snippet-tester/')}">search snippet tester</a>, or pick the part of an audit you're stuck on.</p><div class="grid">${tools.map(t => card(t, L, 'h2')).join('\n')}</div><p class="note">The results shown are examples, not real sites.</p></main>`,
 });
 
 pages.push({
