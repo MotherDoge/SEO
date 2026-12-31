@@ -29,7 +29,8 @@ const tools = [
   },
   {
     slug: 'page-template-identifier', name: 'Page Template Identifier', tone: 'ice',
-    live: 'page-template-identifier/', code: 'page-template-identifier',
+    // live: 'page-template-identifier/' once its /api server is running
+    live: null, code: 'page-template-identifier',
     short: 'Groups a site\'s URLs into page templates and suggests a Schema.org type for each one.',
     title: 'Page Template Identifier: group URLs by template | CTR Blaze',
     desc: 'Turn a sitemap into a short list of page templates, with URL patterns, page counts and a suggested Schema.org type.',
@@ -139,7 +140,7 @@ pages.push({
   body: (L, nav) => `<header class="hero">${nav}<div class="w txt"><h1>Get good at getting the click</h1><p class="lede">SEO tools you can use right now, and a game for learning how search works. Start by testing a search result.</p></div></header>
 <main id="main">
 <section class="w" aria-label="Search snippet tester">${tester}</section>
-<section class="w sec" id="tools"><h2>Tools for the slow parts of an audit</h2><p class="lede">Two run in your browser. Two are on GitHub to run yourself.</p>
+<section class="w sec" id="tools"><h2>Tools for the slow parts of an audit</h2><p class="lede">Schema Architect runs in your browser. The others are on GitHub to run yourself.</p>
 <div class="grid">${tools.map(t => card(t, L)).join('\n')}</div><p class="note">The results shown are examples, not real sites.</p></section>
 <div class="w"><section class="blitz" id="search-blitz"><div><h2>Search Blitz</h2><p class="lede">A game for learning how search works. ${BLITZ_READY ? 'Play it in your browser.' : 'It\'s moving to this site now.'}</p>${BLITZ_READY ? `<a class="btn lem" href="${L('search-blitz/')}">Play Search Blitz</a>` : blitzMail}</div>${blitzBox}</section></div>
 <section class="w sec" id="consulting"><div class="cons"><div><h2>Need a person, not a tool?</h2><p class="lede">I'm Rahul Joseph. I take on a few search projects, from one-off audits to ongoing work with your team.</p><a class="btn" href="#contact">Talk about a project</a></div>
