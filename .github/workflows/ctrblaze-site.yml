@@ -1,0 +1,42 @@
+name: Deploy ctrblaze.com home site
+
+# Runs only when someone starts it from the Actions tab. A push never deploys.
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: 'staging = ctrblaze.com/new-site/ (hidden from search), live = ctrblaze.com'
+        type: choice
+        options: [staging, live]
+        default: staging
+
+concurrency: ctrblaze-site
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Build staging copy
+        if: inputs.target == 'staging'
+        run: node ctrblaze-site/build.mjs --noindex
+
+      - name: Build live site
+        if: inputs.target == 'live'
+        run: node ctrblaze-site/build.mjs
+
+      - name: Upload to Basezap
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ctrblaze-site/dist/
+          server-dir: ${{ inputs.target == 'live' && 'public_html/' || 'public_html/new-site/' }}
+          dangerous-clean-slate: false
