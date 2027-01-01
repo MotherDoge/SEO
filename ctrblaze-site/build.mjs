@@ -70,8 +70,8 @@ const tools = allTools.filter(t => !t.hidden);
 // [screenshot in static/shots/, name, link, what it is, what Rahul did]
 // Only fill the last part with work that is on record. Leave it empty otherwise.
 const sites = [
-  ['capykind', 'Capykind', 'https://capykind.com/', 'Job search with AI companions.', 'Founder'],
-  ['seafoodtrades', 'SeafoodTrades', 'https://www.seafoodtrades.com/', 'A marketplace for wholesale seafood.', 'Founder'],
+  ['capykind', 'Capykind', 'https://capykind.com/', 'Job search with AI companions.', 'Product'],
+  ['seafoodtrades', 'SeafoodTrades', 'https://www.seafoodtrades.com/', 'A marketplace for wholesale seafood.', 'Product'],
   ['concretedirect', 'ConcreteDirect', 'https://concretedirect.com/', 'Holcim\'s concrete ordering app.', 'Resource hub and LinkedIn content'],
   ['maqer', 'Holcim MAQER Ventures', 'https://holcimmaqerventures.com/', 'Holcim\'s startup fund.', 'Website pages, event launches and LinkedIn ads'],
   ['concretely', 'Concretely', SITE + 'concretely/', 'Software for concrete plants.', 'Website'],
@@ -90,15 +90,15 @@ const skills = [
 ];
 // dates, title, role, one line, screenshots, kind
 const path = [
-  ['Aug 2026 to now', 'Capykind', 'Founder', 'Nobody should job hunt alone. So I built five AI companions to do it with you.', ['capykind']],
+  ['Aug 2026 to now', 'Capykind', 'Product', 'Nobody should job hunt alone. So I built five AI companions to do it with you.', ['capykind']],
   ['Sep 2025 to now', 'seoClarity', 'Enterprise SEO & Value Enablement Manager', 'I help big brands get found, and automate the audits and reviews that used to eat the week.', ['seoclarity']],
-  ['2025', 'SeafoodTrades', 'Founder', 'It started as Whalelord. Now it matches seafood buyers with suppliers.', ['seafoodtrades']],
+  ['2025', 'SeafoodTrades', 'Product', 'It started as Whalelord. Now it matches seafood buyers with suppliers.', ['seafoodtrades']],
   ['Feb to Dec 2025', 'Kelly Services', 'Business development rep for DoorDash', 'Signed up dozens of restaurants while I looked for my next SEO job.', []],
   ['Feb 2025', 'Laid off', '', 'Eight months of looking. 150+ interviews. That search is why Capykind exists.', [], 'gap'],
   ['Sep 2024 to Feb&nbsp;2025', 'MeanPug', 'SEO Account Strategist', 'SEO for law firms, plus Python scripts that saved 10+ hours a week.', ['meanpug']],
   ['2023 to 2024', 'University of Illinois', 'M.S. Management', 'Moved from Kerala to Illinois.', []],
   ['2021 to 2023', 'Merkle', 'SEO Product Lead', 'Led five people on SEO for sites with over a million visits a month.', []],
-  ['2020 to 2023', 'CTR Blaze', 'Founder', 'My agency. 10+ websites and platforms launched with a remote team.', ['concretedirect', 'maqer', 'concretely', 'tattoopro', 'beamable', 'thrillark']],
+  ['2020 to 2023', 'CTR Blaze', 'SEO Manager', 'An SEO agency. 10+ websites and platforms launched with a remote team.', ['concretedirect', 'maqer', 'concretely', 'tattoopro', 'beamable', 'thrillark']],
   ['2020 to 2021', 'ContentNinja', 'Project Manager', 'SEO and web projects across four industries.', []],
   ['2017 to 2019', 'GrowthClub', 'SEO Content & Outreach Manager', '1M+ search impressions from content and links.', []],
   ['2012 to 2016', 'Mahatma Gandhi University', 'B.Tech, Electronics & Communication', 'Where it started, in Kerala.', []],
@@ -140,8 +140,8 @@ function page({ path, title, desc, body, depth, current = '', index = true, scri
 <button class="mbtn" id="mbtn" type="button" aria-expanded="false" aria-controls="menu"><span>Menu</span><i aria-hidden="true"></i></button>
 <nav id="menu" class="menu" aria-label="Main" hidden><div class="w"><ul>${items.map(([h, n]) => `<li><a href="${at(h)}"${h === current ? ' aria-current="page"' : ''}>${n}</a></li>`).join('')}</ul><div class="mside"><a href="${CALL}">Book a call</a><a href="mailto:rahul@ctrblaze.com">rahul@ctrblaze.com</a><a href="https://www.linkedin.com/in/rahul-v-j/">LinkedIn</a><a href="https://github.com/MotherDoge">GitHub</a></div></div></nav>`;
   const ld = [];
-  if (!path) ld.push({ '@type': 'WebSite', '@id': SITE + '#site', url: SITE, name: 'CTR Blaze', publisher: { '@id': SITE + '#org' } },
-    { '@type': 'Organization', '@id': SITE + '#org', name: 'CTR Blaze', url: SITE, email: 'rahul@ctrblaze.com', telephone: '+12179543811', founder: { '@type': 'Person', name: 'Rahul Joseph', sameAs: ['https://www.linkedin.com/in/rahul-v-j/', 'https://github.com/MotherDoge'] } });
+  if (!path) ld.push({ '@type': 'WebSite', '@id': SITE + '#site', url: SITE, name: 'CTR Blaze', publisher: { '@id': SITE + '#org' }, author: { '@type': 'Person', name: 'Rahul Joseph', sameAs: ['https://www.linkedin.com/in/rahul-v-j/', 'https://github.com/MotherDoge'] } },
+    { '@type': 'Organization', '@id': SITE + '#org', name: 'CTR Blaze', url: SITE, email: 'rahul@ctrblaze.com', telephone: '+12179543811' });
   if (crumbs) ld.push({ '@type': 'BreadcrumbList', itemListElement: crumbs.map(([n, p], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE + p })) });
   return `<!DOCTYPE html>
 <html lang="en">
