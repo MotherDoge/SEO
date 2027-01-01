@@ -76,9 +76,9 @@ const clients = [
 const skills = [
   ['Technical SEO', 'Crawling, site architecture, migrations and speed.'],
   ['AI search', 'Getting brands into the answers AI gives.'],
+  ['AI agents', 'Agents and automations built with Claude, MCP, Python and n8n.'],
   ['Structured data', 'Schema.org markup and knowledge graphs.'],
   ['International SEO', 'Hreflang across 15+ countries.'],
-  ['Automation', 'Python, n8n and Claude doing the slow parts.'],
   ['Website launches', '10+ sites and platforms shipped.'],
 ];
 
@@ -107,7 +107,7 @@ const tester = `<div class="test">
 <p class="note">Google has <a href="https://developers.google.com/search/docs/appearance/title-link">no fixed title length</a> and trims to fit the screen. 580 pixels and 160 characters are common desktop estimates, and Google can rewrite either one.</p>`;
 
 const blitzBox = `<div class="box" aria-hidden="true"><div><svg><use href="#mag"/></svg>search blitz<svg><use href="#mark"/></svg></div><div><svg><use href="#mag"/></svg>search blitz learning game</div><div><svg><use href="#mag"/></svg>search blitz ctr blaze</div><div><svg><use href="#mag"/></svg>search blitz by rahul joseph</div></div>`;
-const blitzMail = `<a class="btn lem" href="mailto:hello@ctrblaze.com?subject=Tell%20me%20when%20Search%20Blitz%20is%20live">Email me when it's live</a>`;
+const blitzMail = `<a class="btn lem" href="mailto:rahul@ctrblaze.com?subject=Tell%20me%20when%20Search%20Blitz%20is%20live">Email me when it's live</a>`;
 
 function page({ path, title, desc, body, depth, current = '', index = true, script = false, module = false, crumbs = null }) {
   const L = p => link(depth, p);
@@ -116,7 +116,7 @@ function page({ path, title, desc, body, depth, current = '', index = true, scri
     .map(([h, n]) => `<a href="${h === '#contact' || (h[0] === '#' && !path) ? h : L(h)}"${h === current ? ' aria-current="page"' : ''}>${n}</a>`).join('');
   const ld = [];
   if (!path) ld.push({ '@type': 'WebSite', '@id': SITE + '#site', url: SITE, name: 'CTR Blaze', publisher: { '@id': SITE + '#org' } },
-    { '@type': 'Organization', '@id': SITE + '#org', name: 'CTR Blaze', url: SITE, email: 'hello@ctrblaze.com', telephone: '+12179543811', founder: { '@type': 'Person', name: 'Rahul Joseph', sameAs: ['https://www.linkedin.com/in/rahul-v-j/', 'https://github.com/MotherDoge'] } });
+    { '@type': 'Organization', '@id': SITE + '#org', name: 'CTR Blaze', url: SITE, email: 'rahul@ctrblaze.com', telephone: '+12179543811', founder: { '@type': 'Person', name: 'Rahul Joseph', sameAs: ['https://www.linkedin.com/in/rahul-v-j/', 'https://github.com/MotherDoge'] } });
   if (crumbs) ld.push({ '@type': 'BreadcrumbList', itemListElement: crumbs.map(([n, p], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: SITE + p })) });
   return `<!DOCTYPE html>
 <html lang="en">
@@ -141,7 +141,7 @@ ${ld.length ? `<script type="application/ld+json">${JSON.stringify({ '@context':
 ${sprite}
 ${body(L, `<nav class="w" aria-label="Main"><a class="logo" href="${L('')}" aria-label="CTR Blaze home">${logo}</a>${nav}</nav>`)}
 <footer id="contact"><div class="w"><h2>Say hello</h2>
-<div class="ways"><a href="mailto:hello@ctrblaze.com">hello@ctrblaze.com</a><a href="https://wa.me/12179543811">WhatsApp +1 217 954 3811</a><a href="${CALL}">Book a call</a></div>
+<div class="ways"><a href="mailto:rahul@ctrblaze.com">rahul@ctrblaze.com</a><a href="https://wa.me/12179543811">WhatsApp +1 217 954 3811</a><a href="${CALL}">Book a call</a></div>
 <div class="foot"><span>© ${new Date().getFullYear()} CTR Blaze</span><a href="https://github.com/MotherDoge/SEO">GitHub</a><a href="https://www.linkedin.com/in/rahul-v-j/">LinkedIn</a></div></div></footer>
 ${script ? `<script src="${asset('snippet.js')}"></script>` : ''}${module ? `<script type="module" src="${asset('home.js')}"></script>` : ''}
 </body>
