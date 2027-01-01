@@ -21,11 +21,12 @@ const REPO = 'https://github.com/MotherDoge/SEO/tree/main/';
 const BLITZ_READY = false;
 
 /* ---------- content ---------- */
-const tools = [
+// hidden: true keeps a tool off the site
+const allTools = [
   {
     slug: 'schema-architect', name: 'Schema Architect', tone: 'lemon',
     live: 'seo-schema-architect/', code: 'schema-architect',
-    short: 'Checks the structured data on a page, shows what\'s missing or broken, and writes the corrected JSON-LD.',
+    short: 'Finds what\'s missing or broken in a page\'s schema, then writes the fix.',
     title: 'Schema Architect: free JSON-LD schema audit | CTR Blaze',
     desc: 'Audit the structured data on one page or many. See missing properties and errors, then copy corrected JSON-LD.',
     does: ['Audits one page, or many from a CSV or list of URLs', 'Works from JSON-LD, rendered HTML, plain text or a PDF', 'Separates critical errors from recommended properties', 'Cross-checks the issues Search Console gives you'],
@@ -33,7 +34,7 @@ const tools = [
     ui: `<figure class="ui" aria-label="Example audit"><div class="h"><span>Product schema, example page</span></div><div><span>name</span><em>Found</em></div><div><span>image</span><em>Found</em></div><div><span>offers.price</span><em class="no">Missing</em></div></figure>`,
   },
   {
-    slug: 'page-template-identifier', name: 'Page Template Identifier', tone: 'ice',
+    hidden: true, slug: 'page-template-identifier', name: 'Page Template Identifier', tone: 'ice',
     // live: 'page-template-identifier/' once its /api server is running
     live: null, code: 'page-template-identifier',
     short: 'Groups a site\'s URLs into page templates and suggests a Schema.org type for each one.',
@@ -44,7 +45,7 @@ const tools = [
     ui: `<figure class="ui three pat" aria-label="Example result"><div class="h"><span>Pattern</span><span>Pages</span><span>Schema</span></div><div><span>/product/*</span><span>1,240</span><em class="n">Product</em></div><div><span>/blog/*</span><span>318</span><em class="n">BlogPosting</em></div><div><span>/stores/*</span><span>96</span><em class="n">LocalBusiness</em></div></figure>`,
   },
   {
-    slug: 'js-website-audit', name: 'JS Heavy Website Audit', tone: 'pink',
+    hidden: true, slug: 'js-website-audit', name: 'JS Heavy Website Audit', tone: 'pink',
     live: null, code: 'audit-js-heavy-websites',
     short: 'Compares a page before and after JavaScript runs, so you can see what a crawler might miss.',
     title: 'JavaScript SEO audit: raw vs rendered HTML | CTR Blaze',
@@ -56,7 +57,7 @@ const tools = [
   {
     slug: 'content-orchestrator', name: 'Aura Content Orchestrator', tone: 'peach',
     live: null, code: 'aura-content-orchestrator',
-    short: 'Turns a site, a goal and an audience into a content plan you can edit and save.',
+    short: 'Turns one goal and one audience into a content plan.',
     title: 'Aura Content Orchestrator: content plans from a goal | CTR Blaze',
     desc: 'Enter a site, a goal and an audience. Get content ideas with on-site, technical, community and outreach recommendations.',
     does: ['Builds ideas around one goal, audience and core message', 'Covers on-site work, technical SEO, community and outreach', 'Suggests media formats as well as pages', 'Saves your plans when you sign in with Google'],
@@ -64,7 +65,22 @@ const tools = [
     ui: `<figure class="ui" aria-label="Example plan"><div class="h"><span>Goal: more demo requests</span></div><div><span>Comparison page</span><em class="n">On-site</em></div><div><span>Answer buyer questions</span><em class="n">Community</em></div><div><span>Two-minute product tour</span><em class="n">Video</em></div></figure>`,
   },
 ];
-const clients = ['Holcim', 'Holcim MAQER Ventures', 'Concrete Direct', 'Mace', 'Beamable', 'Thrillark', 'Punchey', 'Snowfish', 'TattooPro', 'DetailPro'];
+const tools = allTools.filter(t => !t.hidden);
+
+// file in static/logos/, name, real pixel size, card color. Order matters: strongest first.
+const clients = [
+  ['holcim', 'Holcim', 640, 148], ['mace', 'Mace', 455, 180, '#000000'], ['beamable', 'Beamable', 380, 53],
+  ['concretedirect', 'Concrete Direct', 640, 416], ['thrillark', 'Thrillark', 640, 146], ['maqer', 'Holcim MAQER Ventures', 400, 168, '#121212'],
+  ['punchey', 'Punchey', 430, 97], ['snowfish', 'Snowfish', 490, 129], ['tattoopro', 'TattooPro', 640, 206],
+];
+const skills = [
+  ['Technical SEO', 'Crawling, site architecture, migrations and speed.'],
+  ['AI search', 'Getting brands into the answers AI gives.'],
+  ['Structured data', 'Schema.org markup and knowledge graphs.'],
+  ['International SEO', 'Hreflang across 15+ countries.'],
+  ['Automation', 'Python, n8n and Claude doing the slow parts.'],
+  ['Website launches', '10+ sites and platforms shipped.'],
+];
 
 /* ---------- shared pieces ---------- */
 const FL = 'M3 3C38 1 79 9 95 42C99 50 98 56 96 61C91 55 85 53 79 55C86 61 89 68 88 77C81 70 74 70 68 73C61 77 57 73 51 73C46 74 46 79 50 82C55 86 58 92 56 99C24 92 4 56 3 3Z';
@@ -96,8 +112,8 @@ const blitzMail = `<a class="btn lem" href="mailto:hello@ctrblaze.com?subject=Te
 function page({ path, title, desc, body, depth, current = '', index = true, script = false, module = false, crumbs = null }) {
   const L = p => link(depth, p);
   const asset = p => (depth ? '../'.repeat(depth) : '') + p + (/\.(css|js)$/.test(p) ? V : '');
-  const nav = [['tools/', 'Tools'], ['search-blitz/', 'Search Blitz'], ['work/', 'Work'], ['#contact', 'Contact']]
-    .map(([h, n]) => `<a href="${h[0] === '#' ? h : L(h)}"${h === current ? ' aria-current="page"' : ''}>${n}</a>`).join('');
+  const nav = [['#work', 'Work'], ['#skills', 'Skills'], ['tools/', 'Tools'], ['#contact', 'Contact']]
+    .map(([h, n]) => `<a href="${h === '#contact' || (h[0] === '#' && !path) ? h : L(h)}"${h === current ? ' aria-current="page"' : ''}>${n}</a>`).join('');
   const ld = [];
   if (!path) ld.push({ '@type': 'WebSite', '@id': SITE + '#site', url: SITE, name: 'CTR Blaze', publisher: { '@id': SITE + '#org' } },
     { '@type': 'Organization', '@id': SITE + '#org', name: 'CTR Blaze', url: SITE, email: 'hello@ctrblaze.com', telephone: '+12179543811', founder: { '@type': 'Person', name: 'Rahul Joseph', sameAs: ['https://www.linkedin.com/in/rahul-v-j/', 'https://github.com/MotherDoge'] } });
@@ -126,7 +142,7 @@ ${sprite}
 ${body(L, `<nav class="w" aria-label="Main"><a class="logo" href="${L('')}" aria-label="CTR Blaze home">${logo}</a>${nav}</nav>`)}
 <footer id="contact"><div class="w"><h2>Say hello</h2>
 <div class="ways"><a href="mailto:hello@ctrblaze.com">hello@ctrblaze.com</a><a href="https://wa.me/12179543811">WhatsApp +1 217 954 3811</a><a href="${CALL}">Book a call</a></div>
-<div class="foot"><span>© 2026 CTR Blaze, built by Rahul Joseph</span><a href="https://github.com/MotherDoge/SEO">GitHub</a><a href="https://www.linkedin.com/in/rahul-v-j/">LinkedIn</a></div></div></footer>
+<div class="foot"><span>© ${new Date().getFullYear()} CTR Blaze</span><a href="https://github.com/MotherDoge/SEO">GitHub</a><a href="https://www.linkedin.com/in/rahul-v-j/">LinkedIn</a></div></div></footer>
 ${script ? `<script src="${asset('snippet.js')}"></script>` : ''}${module ? `<script type="module" src="${asset('home.js')}"></script>` : ''}
 </body>
 </html>
@@ -140,30 +156,23 @@ const pages = [];
 
 pages.push({
   path: '', depth: 0, module: true,
-  title: 'CTR Blaze: SEO tools and a game for learning search',
-  desc: 'Test a search snippet, try free SEO tools and learn search by playing Search Blitz. Built by Rahul Joseph.',
-  body: (L, nav) => `<header class="hero" id="top"><canvas id="scene" aria-hidden="true"></canvas>${nav}
-<div class="w lead"><h1>Get good at getting the click</h1><p class="lede">Google cuts titles that run too long. Type yours and watch the words you'd lose fall off.</p>
-<div class="try"><label for="title">Your page title</label><textarea id="title" rows="2" autocomplete="off" spellcheck="false">The Best Running Shoes for Flat Feet, Tested and Reviewed by Our Expert Team of Runners</textarea>
-<div class="flat"><span id="flat"></span><div id="meter"><i></i></div></div>
-<p class="said"><b id="fit"></b> <span id="lost"></span></p><span id="live" class="sr" aria-live="polite"></span>
-<div class="acts"><button class="btn" id="swap" type="button">Show one that fits</button><a class="more-l" href="${L('tools/snippet-tester/')}">Test the description too</a></div></div></div></header>
+  title: 'Rahul Joseph: SEO and AI search | CTR Blaze',
+  desc: 'Rahul Joseph gets brands found in search and AI answers. See client work, skills and free SEO tools.',
+  body: (L, nav) => `<header class="hero" id="top">${nav}
+<div class="w lead"><div><h1>I'm Rahul.<br>I get brands found.</h1><a class="btn" href="${CALL}">Book a call</a></div>
+<section id="work" aria-label="Brands I've worked with"><canvas id="scene" aria-hidden="true"></canvas><ul class="logos">${clients.map(([f, n, w, h, bg]) => `<li${bg ? ` style="background:${bg}"` : ''}><img src="logos/${f}.png" alt="${n}" width="${w}" height="${h}"></li>`).join('')}</ul></section></div></header>
 <main id="main">
-<p class="w note">Google has <a href="https://developers.google.com/search/docs/appearance/title-link">no fixed title length</a> and trims to fit the screen. 580 pixels is a common desktop estimate, and Google can rewrite a title too.</p>
-<section class="w sec" id="tools"><h2>Tools for the slow parts of an audit</h2><p class="lede">Schema Architect runs in your browser. The others are on GitHub to run yourself.</p>
-<div class="grid">${tools.map(t => card(t, L)).join('\n')}</div><p class="note">The results shown are examples, not real sites.</p></section>
-<div class="w"><section class="blitz" id="search-blitz"><div><h2>Search Blitz</h2><p class="lede">A game for learning how search works. ${BLITZ_READY ? 'Play it in your browser.' : 'It\'s moving to this site now.'}</p>${BLITZ_READY ? `<a class="btn lem" href="${L('search-blitz/')}">Play Search Blitz</a>` : blitzMail}</div><div class="keys">${blitzBox}<canvas id="keys" role="img" aria-label="Five keys that spell BLITZ. Type or press them."></canvas><p id="hint">Press the keys, or type them.</p></div></section></div>
-<section class="w sec" id="consulting"><div class="cons"><div><h2>Need a person, not a tool?</h2><p class="lede">I'm Rahul Joseph. I take on a few search projects, from one-off audits to ongoing work with your team.</p><a class="btn" href="${CALL}">Book a 15-minute call</a></div>
-<dl><div><dt>SEO for large sites</dt><dd>Audits and roadmaps, including for sites with more than 500,000 pages.</dd></div><div><dt>SEO for startups</dt><dd>A plan that fits the budget you have and the customers you want first.</dd></div><div><dt>Redesigns and migrations</dt><dd>A new site or platform, planned to protect your search traffic.</dd></div><div><dt>Analytics</dt><dd>Google Analytics 4, Tag Manager and Looker Studio, set up around the numbers you act on.</dd></div><div><dt>App stores and paid search</dt><dd>App listing optimization, and search ads that cover you while SEO builds.</dd></div></dl></div>
-<div class="who">Past work includes<ul class="names">${clients.map(c => `<li>${c}</li>`).join('')}</ul></div>
-<div class="faq"><div><h3>What do you charge?</h3><p>It depends on how strong your competitors are, how much of the market you're after, and whether you need advice or hands-on work. An audit comes first, so the quote is based on your site.</p></div><div><h3>When will we see results?</h3><p>Paid search can bring visits right away. SEO takes longer, and longest in crowded industries.</p></div><div><h3>Can we turn off ads once SEO starts?</h3><p>Not at first. Ads bring visits while SEO builds. Cut back once your unpaid results hold up on the same searches.</p></div><div><h3>How do you handle a site with hundreds of thousands of pages?</h3><p>By template, not by page. Fix the pattern once with engineering, and every page built on it improves.</p></div></div>
-</section></main>`,
+<section class="w sec" id="skills"><h2>What I'm good at</h2><ul class="skills">${skills.map(([n, d]) => `<li><h3>${n}</h3><p>${d}</p></li>`).join('')}</ul><p class="past">Previously SEO Product Lead at Merkle.</p></section>
+<section class="w sec" id="tools"><h2>Free tools</h2>
+<div class="trio"><a class="tl ice" href="${L('tools/snippet-tester/')}"><h3>Snippet Tester</h3><p>See where Google cuts your title.</p></a>${tools.map(t => `<a class="tl ${t.tone}" href="${t.live ? ext(t) : L(`tools/${t.slug}/`)}"><h3>${t.name}</h3><p>${t.short}</p></a>`).join('')}</div></section>
+<div class="w"><section class="blitz" id="search-blitz"><div><h2>Search Blitz</h2><p class="lede">A game for learning how search works.${BLITZ_READY ? '' : ' Coming soon.'}</p>${BLITZ_READY ? `<a class="btn lem" href="${L('search-blitz/')}">Play Search Blitz</a>` : blitzMail}</div><div class="keys">${blitzBox}<canvas id="keys" role="img" aria-label="Five keys that spell BLITZ. Type or press them."></canvas><p id="hint">Press the keys, or type them.</p></div></section></div>
+</main>`,
 });
 
 pages.push({
   path: 'tools/', depth: 1, current: 'tools/',
   title: 'Free SEO tools for audits and content | CTR Blaze',
-  desc: 'Five free tools: test a search snippet, audit schema, group URLs by template, compare raw and rendered HTML, and plan content.',
+  desc: 'Free SEO tools: test a search snippet, audit and fix schema, and plan content around one goal.',
   crumbs: [['Home', ''], ['Tools', 'tools/']],
   body: (L, nav) => `${nav}<main id="main" class="w page"><h1>Free SEO tools</h1><p class="lede" style="margin:14px 0 34px">Start with the <a href="${L('tools/snippet-tester/')}">search snippet tester</a>, or pick the part of an audit you're stuck on.</p><div class="grid">${tools.map(t => card(t, L, 'h2')).join('\n')}</div><p class="note">The results shown are examples, not real sites.</p></main>`,
 });
@@ -190,15 +199,7 @@ pages.push({
   path: 'search-blitz/', depth: 1, current: 'search-blitz/', index: BLITZ_READY,
   title: 'Search Blitz: a game for learning search | CTR Blaze',
   desc: 'Search Blitz is a game for learning how search works, made by Rahul Joseph.',
-  body: (L, nav) => `${nav}<main id="main" class="w page"><section class="blitz" style="margin-top:0"><div><h1>Search Blitz</h1><p class="lede">A game for learning how search works. ${BLITZ_READY ? '' : 'It\'s moving to this page now.'}</p>${BLITZ_READY ? `<a class="btn lem" href="${L('search-blitz-game/')}">Start playing</a>` : blitzMail}</div>${blitzBox}</section></main>`,
-});
-
-pages.push({
-  // Not indexed until it has real case studies. Then set index to true.
-  path: 'work/', depth: 1, current: 'work/', index: false,
-  title: 'Search and website projects | CTR Blaze',
-  desc: 'Companies CTR Blaze has worked with on search, websites and analytics.',
-  body: (L, nav) => `${nav}<main id="main" class="w page"><h1>Past work</h1><p class="lede" style="margin-top:14px">Companies I have worked with on search, websites and analytics.</p><ul class="names" style="margin:34px 0;font-size:clamp(30px,4.4vw,50px);line-height:1.25">${clients.map(c => `<li>${c}</li>`).join('')}</ul><a class="btn" href="${CALL}">Book a 15-minute call</a></main>`,
+  body: (L, nav) => `${nav}<main id="main" class="w page"><section class="blitz" style="margin-top:0"><div><h1>Search Blitz</h1><p class="lede">A game for learning how search works. ${BLITZ_READY ? '' : 'Coming soon.'}</p>${BLITZ_READY ? `<a class="btn lem" href="${L('search-blitz-game/')}">Start playing</a>` : blitzMail}</div>${blitzBox}</section></main>`,
 });
 
 /* ---------- write ---------- */
@@ -226,9 +227,10 @@ ErrorDocument 404 /404.html
 RewriteEngine On
 
 # Old WordPress pages
-RewriteRule ^services/?$ /#consulting [R=301,L,NE]
+RewriteRule ^services/?$ /#skills [R=301,L,NE]
 RewriteRule ^contact/?$ /#contact [R=301,L,NE]
-RewriteRule ^portfolio(/.*)?$ /work/ [R=301,L]
+RewriteRule ^(portfolio|work)(/.*)?$ /#work [R=301,L,NE]
+RewriteRule ^tools/(page-template-identifier|js-website-audit)/?$ /tools/ [R=302,L]
 RewriteRule ^enterprise-seo-conusltants-mpg-city-of-mpg-state-name/?$ / [R=301,L]
 RewriteRule ^(sitemap_index|page-sitemap|elemenfolio-sitemap)\\.xml$ /sitemap.xml [R=301,L]
 

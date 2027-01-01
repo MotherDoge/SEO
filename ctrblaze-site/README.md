@@ -1,10 +1,11 @@
 # ctrblaze.com
 
-The home site: one main page, plus pages for each tool, Search Blitz and past work. Plain HTML and CSS with no dependencies.
+The home site: one main page, plus pages for each tool and Search Blitz. Plain HTML and CSS with no dependencies.
 
 - `build.mjs`: all the text and page templates
 - `static/`: styles, fonts, icon and scripts
-  - `home.js` runs the title test. It works on its own; the 3D is added on top when the browser supports it.
+  - `home.js` adds the 3D when the browser supports it. Without it, the logos are a plain grid.
+  - `logos/` holds the client logos. Their order, names and sizes are in `build.mjs`.
   - `hero-scene.js` and `blitz-scene.js` are the 3D scenes, `world.js` holds what they share
   - `three.min.js` is three r180, bundled with only the parts these scenes import
 
