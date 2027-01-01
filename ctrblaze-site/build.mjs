@@ -89,19 +89,21 @@ const skills = [
   ['Lead', ['Roadmaps', 'Client reviews', 'Site migrations', 'Small teams'], '5', 'people on the team I led at Merkle'],
 ];
 // dates, title, role, one line, screenshots, kind
+// kind: job = left branch, build = right branch, one = no second branch at that time.
+// start = the right branch begins here (open = still running), join = it rejoins the left one here.
 const path = [
-  ['Aug 2026 to now', 'Capykind', 'Product', 'Nobody should job hunt alone. So I built five AI companions to do it with you.', ['capykind']],
-  ['Sep 2025 to now', 'seoClarity', 'Enterprise SEO & Value Enablement Manager', 'I help big brands get found, and automate the audits and reviews that used to eat the week.', ['seoclarity']],
-  ['2025', 'SeafoodTrades', 'Product', 'It started as Whalelord. Now it matches seafood buyers with suppliers.', ['seafoodtrades']],
-  ['Feb to Dec 2025', 'Kelly Services', 'Business development rep for DoorDash', 'Signed up dozens of restaurants while I looked for my next SEO job.', []],
-  ['Feb 2025', 'Laid off', '', 'Eight months of looking. 150+ interviews. That search is why Capykind exists.', [], 'gap'],
-  ['Sep 2024 to Feb&nbsp;2025', 'MeanPug', 'SEO Account Strategist', 'SEO for law firms, plus Python scripts that saved 10+ hours a week.', ['meanpug']],
-  ['2023 to 2024', 'University of Illinois', 'M.S. Management', 'Moved from Kerala to Illinois.', []],
-  ['2021 to 2023', 'Merkle', 'SEO Product Lead', 'Led five people on SEO for sites with over a million visits a month.', []],
-  ['2020 to 2023', 'CTR Blaze', 'SEO Manager', 'An SEO agency. 10+ websites and platforms launched with a remote team.', ['concretedirect', 'maqer', 'concretely', 'tattoopro', 'beamable', 'thrillark']],
-  ['2020 to 2021', 'ContentNinja', 'Project Manager', 'SEO and web projects across four industries.', []],
-  ['2017 to 2019', 'GrowthClub', 'SEO Content & Outreach Manager', '1M+ search impressions from content and links.', []],
-  ['2012 to 2016', 'Mahatma Gandhi University', 'B.Tech, Electronics & Communication', 'Where it started, in Kerala.', []],
+  ['Aug 2026 to now', 'Capykind', 'Product', 'Nobody should job hunt alone. So I built five AI companions to do it with you.', ['capykind'], 'build start open'],
+  ['Sep 2025 to now', 'seoClarity', 'Enterprise SEO & Value Enablement Manager', 'I help big brands get found, and automate the audits and reviews that used to eat the week.', ['seoclarity'], 'job'],
+  ['2025', 'SeafoodTrades', 'Product', 'It started as Whalelord. Now it matches seafood buyers with suppliers.', ['seafoodtrades'], 'build'],
+  ['Apr to Dec 2025', 'Kelly Services', 'Business development rep for DoorDash', 'Signed up dozens of restaurants while I looked for my next SEO job.', [], 'job'],
+  ['Feb 2025', 'Laid off', '', 'Eight months of looking. 150+ interviews. That search is why Capykind exists.', [], 'gap join'],
+  ['Sep 2024 to Feb&nbsp;2025', 'MeanPug', 'SEO Account Strategist', 'SEO for law firms, plus Python scripts that saved 10+ hours a week.', ['meanpug'], 'one'],
+  ['2023 to 2024', 'University of Illinois', 'M.S. Management', 'Moved from Kerala to Illinois.', [], 'one'],
+  ['2020 to 2023', 'CTR Blaze', 'SEO Manager', 'An SEO agency. 10+ websites and platforms launched with a remote team.', ['concretedirect', 'maqer', 'concretely', 'tattoopro', 'beamable', 'thrillark'], 'build start tall'],
+  ['2021 to 2023', 'Merkle', 'SEO Product Lead', 'Led five people on SEO for sites with over a million visits a month.', [], 'job fork'],
+  ['2020 to 2021', 'ContentNinja', 'Project Manager', 'SEO and web projects across four industries.', [], 'job'],
+  ['2017 to 2019', 'GrowthClub', 'SEO Content & Outreach Manager', '1M+ search impressions from content and links.', [], 'one join'],
+  ['2012 to 2016', 'Mahatma Gandhi University', 'B.Tech, Electronics & Communication', 'Where it started, in Kerala.', [], 'one'],
 ];
 
 /* ---------- shared pieces ---------- */
@@ -193,7 +195,7 @@ pages.push({
 <main id="main">
 <p class="w note shots">Screenshots from December 2026. Some sites have changed since I worked on them.</p>
 <section class="w sec" id="skills"><h2>What I'm good at</h2>${skills.map(([v, list, num, src]) => `<div class="sk"><h3>${v}</h3><ul>${list.map(x => `<li>${x}</li>`).join('')}</ul><p><b>${num}</b>${src}</p></div>`).join('')}</section>
-<section class="w sec" id="path"><h2>My path</h2><ol class="path" id="fuse"><li class="wick" aria-hidden="true"><svg><use href="#mark"/></svg></li>${path.map(([when, n, role, line, pics, kind]) => `<li class="${kind || ''}${pics.length > 1 ? ' many' : ''}"><p class="when">${when}</p><div class="what"><h3>${n}</h3>${role ? `<p class="role">${role}</p>` : ''}<p>${line}</p></div>${pics.length ? `<div class="pics">${pics.map(f => shot(f, `${nameOf(f)} website`, ' loading="lazy"')).join('')}</div>` : ''}</li>`).join('')}</ol></section>
+<section class="w sec" id="path"><h2>My path</h2><div class="lanes"><p>Jobs</p><p>Builds</p></div><div class="path" id="fuse"><div class="wick" aria-hidden="true"><svg><use href="#mark"/></svg></div><ol>${path.map(([when, n, role, line, pics, kind]) => `<li class="${kind}${pics.length > 1 ? ' many' : ''}"><div class="what"><p class="when">${when}</p><h3>${n}</h3>${role ? `<p class="role">${role}</p>` : ''}<p>${line}</p></div>${pics.length ? `<div class="pics">${pics.map(f => shot(f, `${nameOf(f)} website`, ' loading="lazy"')).join('')}</div>` : ''}</li>`).join('')}</ol></div></section>
 <section class="w sec" id="tools"><h2>Free tools</h2>
 <div class="trio"><a class="tl ice" href="${L('tools/snippet-tester/')}"><h3>Snippet Tester</h3><p>See where Google cuts your title.</p></a>${tools.map(t => `<a class="tl ${t.tone}" href="${t.live ? ext(t) : L(`tools/${t.slug}/`)}"><h3>${t.name}</h3><p>${t.short}</p></a>`).join('')}</div></section>
 <div class="w"><section class="blitz" id="search-blitz"><div><h2>Search Blitz</h2><p class="lede">A game for learning how search works.${BLITZ_READY ? '' : ' Coming soon.'}</p>${BLITZ_READY ? `<a class="btn lem" href="${L('search-blitz/')}">Play Search Blitz</a>` : blitzMail}</div><div class="keys">${blitzBox}<canvas id="keys" role="img" aria-label="Five keys that spell BLITZ. Type or press them."></canvas><p id="hint">Press the keys, or type them.</p></div></section></div>

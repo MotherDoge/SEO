@@ -39,10 +39,33 @@ ul.addEventListener('click', e => { const i = li.indexOf(e.target.closest('li'))
 new ResizeObserver(() => { W = li[0].offsetWidth; place(); }).observe(deck);
 W = li[0].offsetWidth; place(); go(0);
 
-// Timeline fuse
-const fuse = $('fuse'); let q = 0;
-const burn = () => { q = 0; const b = fuse.getBoundingClientRect(); fuse.style.setProperty('--p', Math.max(0, Math.min(1, (innerHeight * .62 - b.top) / b.height)).toFixed(4)); };
-if (!calm.matches) { burn(); addEventListener('scroll', () => { q ||= requestAnimationFrame(burn); }, { passive: true }); addEventListener('resize', burn); }
+// Timeline fuse. The left line is plain CSS; the second branch is drawn here because its curves depend on the layout.
+const fuse = $('fuse'), ns = 'http://www.w3.org/2000/svg'; let q = 0, twigs = [], H = 0;
+const svg = document.createElementNS(ns, 'svg'); svg.setAttribute('class', 'twig'); svg.setAttribute('aria-hidden', 'true'); fuse.prepend(svg);
+const draw = () => {
+  H = fuse.offsetHeight; fuse.querySelectorAll('.wick.twin').forEach(x => x.remove()); twigs = [];
+  const items = [...fuse.querySelectorAll('ol>li')], wide = innerWidth > 860, a = 9, b = wide ? fuse.offsetWidth / 2 + 29 : 31, span = wide ? 130 : 66;
+  svg.innerHTML = `<defs><linearGradient id="burnt" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="${H}"><stop stop-color="#FFA51F"/><stop offset=".45" stop-color="#FF4B1A"/><stop offset="1" stop-color="#FF1467"/></linearGradient></defs>`;
+  items.forEach((el, n) => {
+    if (!el.classList.contains('start')) return;
+    const open = el.classList.contains('open'), y0 = open ? 8 : el.offsetTop - span - 4, y1 = items.slice(n).find(x => x.classList.contains('join')).offsetTop - 4;
+    const turn = (x, y, X, Y) => `C${x} ${(y + Y) / 2} ${X} ${(y + Y) / 2} ${X} ${Y}`;
+    const d = (open ? `M${b} ${y0}` : `M${a} ${y0}${turn(a, y0, b, y0 + span)}`) + `V${y1 - span}${turn(b, y1 - span, a, y1)}`;
+    svg.insertAdjacentHTML('beforeend', `<path d="${d}"/><path class="lit" d="${d}"/>`);
+    const lit = svg.lastElementChild, wick = fuse.querySelector('.wick').cloneNode(true); wick.classList.add('twin'); fuse.append(wick);
+    twigs.push({ lit, wick, y0, y1, len: lit.getTotalLength() });
+  });
+};
+const burn = () => {
+  q = 0; const top = fuse.getBoundingClientRect().top, p = calm.matches ? 1 : Math.max(0, Math.min(1, (innerHeight * .62 - top) / H)), y = 8 + (H - 8) * p; fuse.style.setProperty('--p', p.toFixed(4));
+  for (const t of twigs) {
+    let lo = 0, hi = t.len; if (y <= t.y0) hi = 0; else if (y >= t.y1) lo = hi; else for (let i = 0; i < 13; i++) { const m = (lo + hi) / 2; t.lit.getPointAtLength(m).y < y ? lo = m : hi = m; }
+    t.lit.style.visibility = hi ? '' : 'hidden'; t.lit.style.strokeDasharray = `${hi} ${t.len + 9}`; t.wick.hidden = y < t.y0 || y >= t.y1;
+    if (!t.wick.hidden) { const at = t.lit.getPointAtLength(hi); t.wick.style.cssText = `left:${at.x}px;top:${at.y}px`; }
+  }
+};
+addEventListener('scroll', () => { q ||= requestAnimationFrame(burn); }, { passive: true });
+new ResizeObserver(() => { draw(); burn(); }).observe(fuse);
 
 if (root.classList.contains('can3d')) {
   const io = new IntersectionObserver(async e => { if (!e[0].isIntersecting) return; io.disconnect(); try { const { default: blitz } = await import('./blitz-scene.js'); blitz($('keys')); $('keys').addEventListener('blitz', () => { $('hint').textContent = 'That\'s the spirit. Save it for the game.'; }); root.classList.add('gl-keys'); } catch (x) { console.warn('3D keys off:', x); } }, { rootMargin: '300px' });
