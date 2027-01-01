@@ -67,19 +67,39 @@ const allTools = [
 ];
 const tools = allTools.filter(t => !t.hidden);
 
-// file in static/logos/, name, real pixel size, card color. Order matters: strongest first.
-const clients = [
-  ['holcim', 'Holcim', 640, 148], ['mace', 'Mace', 455, 180, '#000000'], ['beamable', 'Beamable', 380, 53],
-  ['concretedirect', 'Concrete Direct', 640, 416], ['thrillark', 'Thrillark', 640, 146], ['maqer', 'Holcim MAQER Ventures', 400, 168, '#121212'],
-  ['punchey', 'Punchey', 430, 97], ['snowfish', 'Snowfish', 490, 129], ['tattoopro', 'TattooPro', 640, 206],
+// [screenshot in static/shots/, name, link, what it is, what Rahul did]
+// Only fill the last part with work that is on record. Leave it empty otherwise.
+const sites = [
+  ['capykind', 'Capykind', 'https://capykind.com/', 'Job search with AI companions.', 'Founder'],
+  ['seafoodtrades', 'SeafoodTrades', 'https://www.seafoodtrades.com/', 'A marketplace for wholesale seafood.', 'Founder'],
+  ['concretedirect', 'ConcreteDirect', 'https://concretedirect.com/', 'Holcim\'s concrete ordering app.', 'Resource hub and LinkedIn content'],
+  ['maqer', 'Holcim MAQER Ventures', 'https://holcimmaqerventures.com/', 'Holcim\'s startup fund.', 'Website pages, event launches and LinkedIn ads'],
+  ['concretely', 'Concretely', SITE + 'concretely/', 'Software for concrete plants.', 'Website'],
+  ['tattoopro', 'TattooPro', 'https://tattoopro.io/', 'Booking and payments for tattoo studios.', ''],
+  ['thrillark', 'Thrillark', 'https://www.thrillark.com/', 'Tours and attraction tickets.', ''],
+  ['mace', 'Mace', 'https://www.mace.com/', 'Personal safety products.', ''],
+  ['snowfish', 'Snowfish', '', 'Seafood brand.', ''],
+  ['punchey', 'Punchey', 'https://www.punchey.com/', 'Payments for local businesses.', ''],
+  ['beamable', 'Beamable', 'https://beamable.com/', 'Backend tools for game studios.', ''],
 ];
+// verb, skills, number, where the number comes from
 const skills = [
-  ['Technical SEO', 'Crawling, site architecture, migrations and speed.'],
-  ['AI search', 'Getting brands into the answers AI gives.'],
-  ['AI agents', 'Agents and automations built with Claude, MCP, Python and n8n.'],
-  ['Structured data', 'Schema.org markup and knowledge graphs.'],
-  ['International SEO', 'Hreflang across 15+ countries.'],
-  ['Website launches', '10+ sites and platforms shipped.'],
+  ['Get found', ['Technical SEO', 'AI search', 'Structured data', 'International SEO'], '30%', 'organic growth a year at Merkle, across 15+ countries'],
+  ['Build', ['AI agents', 'Automations', 'Websites', 'SEO tools'], '25', 'agents and sub-agents built for Capykind'],
+  ['Lead', ['Roadmaps', 'Client reviews', 'Site migrations', 'Small teams'], '5', 'people on the team I led at Merkle'],
+];
+// dates, title, role, one line, screenshots, kind
+const path = [
+  ['Aug 2026 to now', 'Capykind', 'Founder', 'Nobody should job hunt alone. So I built five AI companions to do it with you.', ['capykind']],
+  ['Sep 2025 to now', 'seoClarity', 'Enterprise SEO & Value Enablement Manager', 'I help big brands get found, and automate the audits and reviews that used to eat the week.', ['seoclarity']],
+  ['2025', 'Laid off', '', 'Eight months. 150+ interviews. That search is why Capykind exists.', [], 'gap'],
+  ['2025', 'SeafoodTrades', 'Founder', 'It started as Whalelord. Now it matches seafood buyers with suppliers.', ['seafoodtrades']],
+  ['2023 to 2024', 'University of Illinois', 'M.S. Management', 'Moved from Kerala to Illinois.', []],
+  ['2021 to 2023', 'Merkle', 'SEO Product Lead', 'Led five people on SEO for sites with over a million visits a month.', []],
+  ['2020 to 2023', 'CTR Blaze', 'Founder', 'My agency. 10+ websites and platforms launched with a remote team.', ['concretedirect', 'maqer', 'concretely', 'tattoopro', 'beamable', 'thrillark']],
+  ['2020 to 2021', 'ContentNinja', 'Project Manager', 'SEO and web projects across four industries.', []],
+  ['2017 to 2019', 'GrowthClub', 'SEO Content & Outreach Manager', '1M+ search impressions from content and links.', []],
+  ['2012 to 2016', 'Mahatma Gandhi University', 'B.Tech, Electronics & Communication', 'Where it started, in Kerala.', []],
 ];
 
 /* ---------- shared pieces ---------- */
@@ -112,8 +132,11 @@ const blitzMail = `<a class="btn lem" href="mailto:rahul@ctrblaze.com?subject=Te
 function page({ path, title, desc, body, depth, current = '', index = true, script = false, module = false, crumbs = null }) {
   const L = p => link(depth, p);
   const asset = p => (depth ? '../'.repeat(depth) : '') + p + (/\.(css|js)$/.test(p) ? V : '');
-  const nav = [['#work', 'Work'], ['#skills', 'Skills'], ['tools/', 'Tools'], ['#contact', 'Contact']]
-    .map(([h, n]) => `<a href="${h === '#contact' || (h[0] === '#' && !path) ? h : L(h)}"${h === current ? ' aria-current="page"' : ''}>${n}</a>`).join('');
+  const at = h => (h === '#contact' || (h[0] === '#' && !path) ? h : L(h));
+  const items = [['#work', 'Work'], ['#skills', 'Skills'], ['#path', 'My path'], ['tools/', 'Tools'], ['search-blitz/', 'Search Blitz'], ['#contact', 'Contact']];
+  const bar = `<${path ? 'header' : 'div'} class="w bar"><a class="logo" href="${L('')}" aria-label="CTR Blaze home">${logo}</a></${path ? 'header' : 'div'}>
+<button class="mbtn" id="mbtn" type="button" aria-expanded="false" aria-controls="menu"><span>Menu</span><i aria-hidden="true"></i></button>
+<nav id="menu" class="menu" aria-label="Main" hidden><div class="w"><ul>${items.map(([h, n]) => `<li><a href="${at(h)}"${h === current ? ' aria-current="page"' : ''}>${n}</a></li>`).join('')}</ul><div class="mside"><a href="${CALL}">Book a call</a><a href="mailto:rahul@ctrblaze.com">rahul@ctrblaze.com</a><a href="https://www.linkedin.com/in/rahul-v-j/">LinkedIn</a><a href="https://github.com/MotherDoge">GitHub</a></div></div></nav>`;
   const ld = [];
   if (!path) ld.push({ '@type': 'WebSite', '@id': SITE + '#site', url: SITE, name: 'CTR Blaze', publisher: { '@id': SITE + '#org' } },
     { '@type': 'Organization', '@id': SITE + '#org', name: 'CTR Blaze', url: SITE, email: 'rahul@ctrblaze.com', telephone: '+12179543811', founder: { '@type': 'Person', name: 'Rahul Joseph', sameAs: ['https://www.linkedin.com/in/rahul-v-j/', 'https://github.com/MotherDoge'] } });
@@ -133,16 +156,17 @@ ${index && !NOINDEX ? `<link rel="canonical" href="${SITE + path}">` : '<meta na
 <meta property="og:description" content="${desc}">
 <link rel="icon" href="${asset('favicon.svg')}" type="image/svg+xml">
 <link rel="preload" href="${asset('fonts/barlow-semi-condensed-latin-700-normal.woff2')}" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${asset('style.css')}">${module ? `<script>try{if(document.createElement("canvas").getContext("webgl2")&&!navigator.connection?.saveData)document.documentElement.classList.add("can3d")}catch(e){}</script>` : ''}
+<link rel="stylesheet" href="${asset('style.css')}"><noscript><style>.mbtn{display:none}</style></noscript><script>try{if(document.createElement("canvas").getContext("webgl2")&&!navigator.connection?.saveData)document.documentElement.classList.add("can3d")}catch(e){}</script>
 ${ld.length ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': ld })}</script>` : ''}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 ${sprite}
-${body(L, `<nav class="w" aria-label="Main"><a class="logo" href="${L('')}" aria-label="CTR Blaze home">${logo}</a>${nav}</nav>`)}
+${body(L, bar)}
 <footer id="contact"><div class="w"><h2>Say hello</h2>
 <div class="ways"><a href="mailto:rahul@ctrblaze.com">rahul@ctrblaze.com</a><a href="https://wa.me/12179543811">WhatsApp +1 217 954 3811</a><a href="${CALL}">Book a call</a></div>
 <div class="foot"><span>© ${new Date().getFullYear()} CTR Blaze</span><a href="https://github.com/MotherDoge/SEO">GitHub</a><a href="https://www.linkedin.com/in/rahul-v-j/">LinkedIn</a></div></div></footer>
+<script type="module" src="${asset('site.js')}"></script>
 ${script ? `<script src="${asset('snippet.js')}"></script>` : ''}${module ? `<script type="module" src="${asset('home.js')}"></script>` : ''}
 </body>
 </html>
@@ -154,15 +178,20 @@ const card = (t, L, h = 'h3') => `<article class="tool ${t.tone}"><${h}>${t.name
 /* ---------- pages ---------- */
 const pages = [];
 
+const shot = (f, alt, extra = '') => `<img src="shots/${f}.webp" alt="${alt}" width="1120" height="700"${extra}>`;
+const nameOf = f => (sites.find(x => x[0] === f) || [0, 'seoClarity'])[1];
 pages.push({
   path: '', depth: 0, module: true,
-  title: 'Rahul Joseph: SEO and AI search | CTR Blaze',
-  desc: 'Rahul Joseph gets brands found in search and AI answers. See client work, skills and free SEO tools.',
+  title: 'Rahul Joseph: SEO, AI search and agents | CTR Blaze',
+  desc: 'Rahul Joseph gets brands found in search and AI answers. See the sites he has worked on, his path so far and free SEO tools.',
   body: (L, nav) => `<header class="hero" id="top">${nav}
-<div class="w lead"><div><h1>I'm Rahul.<br>I get brands found.</h1><a class="btn" href="${CALL}">Book a call</a></div>
-<section id="work" aria-label="Brands I've worked with"><canvas id="scene" aria-hidden="true"></canvas><ul class="logos">${clients.map(([f, n, w, h, bg]) => `<li${bg ? ` style="background:${bg}"` : ''}><img src="logos/${f}.png" alt="${n}" width="${w}" height="${h}"></li>`).join('')}</ul></section></div></header>
+<div class="w lead"><h1>I'm Rahul.<br>I get brands found.</h1><a class="btn" href="${CALL}">Book a call</a></div>
+<section id="work" class="deck" aria-label="Work"><ul id="deck">${sites.map(([f, n, u, what, did], i) => `<li><${u ? `a href="${u}"` : 'div'} class="win">${shot(f, `${n} website`, i > 4 ? ' loading="lazy"' : '')}</${u ? 'a' : 'div'}><div class="cap"><h2>${n}</h2><p>${what}${did ? ` <b>${did}.</b>` : ''}</p></div></li>`).join('')}</ul>
+<div class="ctl" hidden><button type="button" id="prev" aria-label="Previous site"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4L7 12l8 8"/></svg></button><button type="button" id="next" aria-label="Next site"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button></div></section></header>
 <main id="main">
-<section class="w sec" id="skills"><h2>What I'm good at</h2><ul class="skills">${skills.map(([n, d]) => `<li><h3>${n}</h3><p>${d}</p></li>`).join('')}</ul><p class="past">Previously SEO Product Lead at Merkle.</p></section>
+<p class="w note shots">Screenshots from December 2026. Some sites have changed since I worked on them.</p>
+<section class="w sec" id="skills"><h2>What I'm good at</h2>${skills.map(([v, list, num, src]) => `<div class="sk"><h3>${v}</h3><ul>${list.map(x => `<li>${x}</li>`).join('')}</ul><p><b>${num}</b>${src}</p></div>`).join('')}</section>
+<section class="w sec" id="path"><h2>My path</h2><ol class="path" id="fuse"><li class="wick" aria-hidden="true"><svg><use href="#mark"/></svg></li>${path.map(([when, n, role, line, pics, kind]) => `<li class="${kind || ''}${pics.length > 1 ? ' many' : ''}"><p class="when">${when}</p><div class="what"><h3>${n}</h3>${role ? `<p class="role">${role}</p>` : ''}<p>${line}</p></div>${pics.length ? `<div class="pics">${pics.map(f => shot(f, `${nameOf(f)} website`, ' loading="lazy"')).join('')}</div>` : ''}</li>`).join('')}</ol></section>
 <section class="w sec" id="tools"><h2>Free tools</h2>
 <div class="trio"><a class="tl ice" href="${L('tools/snippet-tester/')}"><h3>Snippet Tester</h3><p>See where Google cuts your title.</p></a>${tools.map(t => `<a class="tl ${t.tone}" href="${t.live ? ext(t) : L(`tools/${t.slug}/`)}"><h3>${t.name}</h3><p>${t.short}</p></a>`).join('')}</div></section>
 <div class="w"><section class="blitz" id="search-blitz"><div><h2>Search Blitz</h2><p class="lede">A game for learning how search works.${BLITZ_READY ? '' : ' Coming soon.'}</p>${BLITZ_READY ? `<a class="btn lem" href="${L('search-blitz/')}">Play Search Blitz</a>` : blitzMail}</div><div class="keys">${blitzBox}<canvas id="keys" role="img" aria-label="Five keys that spell BLITZ. Type or press them."></canvas><p id="hint">Press the keys, or type them.</p></div></section></div>
@@ -214,7 +243,7 @@ for (const p of pages) {
 writeFileSync(join(out, '404.html'), page({
   path: '404.html', depth: 0, index: false, title: 'Page not found | CTR Blaze', desc: 'This page has moved or no longer exists.',
   body: (L, nav) => `${nav}<main id="main" class="w page"><h1>That page is gone</h1><p class="lede" style="margin:14px 0 24px">The site has been rebuilt, and some old pages didn't come along.</p><a class="btn" href="/">Go to the home page</a></main>`,
-}).replaceAll('href="./', 'href="/').replace(/(href|src)="(style\.css|favicon\.svg|fonts\/)/g, '$1="/$2'));
+}).replaceAll('href="./', 'href="/').replace(/(href|src)="(style\.css|site\.js|favicon\.svg|fonts\/)/g, '$1="/$2'));
 
 if (!NOINDEX) {
   const urls = pages.filter(p => p.index !== false).map(p => SITE + p.path);

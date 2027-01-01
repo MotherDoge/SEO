@@ -4,9 +4,10 @@ The home site: one main page, plus pages for each tool and Search Blitz. Plain H
 
 - `build.mjs`: all the text and page templates
 - `static/`: styles, fonts, icon and scripts
-  - `home.js` adds the 3D when the browser supports it. Without it, the logos are a plain grid.
-  - `logos/` holds the client logos. Their order, names and sizes are in `build.mjs`.
-  - `hero-scene.js` and `blitz-scene.js` are the 3D scenes, `world.js` holds what they share
+  - `site.js` runs the menu and loads `cursor.js`, the flame cursor, on every page
+  - `home.js` runs the deck of sites, the timeline fuse and the BLITZ keys (`blitz-scene.js`)
+  - `world.js` holds what the 3D scenes share
+  - `shots/` holds the site screenshots, 1120 by 700. The list of sites, skills and timeline entries is at the top of `build.mjs`. Only describe work that is on record.
   - `three.min.js` is three r180, bundled with only the parts these scenes import
 
 Build it with `node build.mjs`. The result goes to `dist/`.
