@@ -92,8 +92,10 @@ const skills = [
 const path = [
   ['Aug 2026 to now', 'Capykind', 'Founder', 'Nobody should job hunt alone. So I built five AI companions to do it with you.', ['capykind']],
   ['Sep 2025 to now', 'seoClarity', 'Enterprise SEO & Value Enablement Manager', 'I help big brands get found, and automate the audits and reviews that used to eat the week.', ['seoclarity']],
-  ['2025', 'Laid off', '', 'Eight months. 150+ interviews. That search is why Capykind exists.', [], 'gap'],
   ['2025', 'SeafoodTrades', 'Founder', 'It started as Whalelord. Now it matches seafood buyers with suppliers.', ['seafoodtrades']],
+  ['Feb to Dec 2025', 'Kelly Services', 'Business development rep for DoorDash', 'Signed up dozens of restaurants while I looked for my next SEO job.', []],
+  ['Feb 2025', 'Laid off', '', 'Eight months of looking. 150+ interviews. That search is why Capykind exists.', [], 'gap'],
+  ['Sep 2024 to Feb&nbsp;2025', 'MeanPug', 'SEO Account Strategist', 'SEO for law firms, plus Python scripts that saved 10+ hours a week.', ['meanpug']],
   ['2023 to 2024', 'University of Illinois', 'M.S. Management', 'Moved from Kerala to Illinois.', []],
   ['2021 to 2023', 'Merkle', 'SEO Product Lead', 'Led five people on SEO for sites with over a million visits a month.', []],
   ['2020 to 2023', 'CTR Blaze', 'Founder', 'My agency. 10+ websites and platforms launched with a remote team.', ['concretedirect', 'maqer', 'concretely', 'tattoopro', 'beamable', 'thrillark']],
@@ -179,7 +181,7 @@ const card = (t, L, h = 'h3') => `<article class="tool ${t.tone}"><${h}>${t.name
 const pages = [];
 
 const shot = (f, alt, extra = '') => `<img src="shots/${f}.webp" alt="${alt}" width="1120" height="700"${extra}>`;
-const nameOf = f => (sites.find(x => x[0] === f) || [0, 'seoClarity'])[1];
+const nameOf = f => (sites.find(x => x[0] === f) || path.find(x => x[4][0] === f))[1];
 pages.push({
   path: '', depth: 0, module: true,
   title: 'Rahul Joseph: SEO, AI search and agents | CTR Blaze',
