@@ -60,13 +60,17 @@ a{color:var(--navy);text-underline-offset:3px;text-decoration-thickness:1.5px}
 .ctl button{pointer-events:auto;flex:none;width:52px;height:52px;border-radius:50%;border:0;background:#fff;cursor:pointer;display:grid;place-items:center}.ctl button:hover{background:var(--lemon)}
 .ctl svg{width:24px;height:24px;fill:none;stroke:var(--navy);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .note.shots{margin:18px auto 0;max-width:none}
-/* skills */
-#skills h2{margin-bottom:34px}
-.sk{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,3fr);gap:20px 40px;align-items:center;padding:34px 0;border-top:2px solid var(--navy)}
-.sk:last-child{border-bottom:2px solid var(--navy)}
-.sk h3{font-size:clamp(46px,6vw,84px);line-height:.95;letter-spacing:-.025em}
-.sk ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;font:600 clamp(20px,1.9vw,24px)/1.3 var(--head);color:var(--text)}
-.sk p{line-height:1.4}.sk p b{display:block;font:700 clamp(44px,4.4vw,60px)/1 var(--head);color:var(--navy);margin-bottom:4px}
+/* skills: three animated scenes, night to sunset */
+#skills{padding-top:104px}#skills h2{margin-bottom:44px}
+.band{position:relative;overflow:hidden;background:#FDE9AC;color:var(--navy)}.band canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.band.found{background:#02165a;color:#fff}.band.lead{background:#EFD1C4;display:block;padding:0}
+.band .w{position:relative;min-height:clamp(600px,52vw,760px);padding-block:72px;pointer-events:none}
+.what h3+p:not(.role){margin-top:8px}
+.say{width:min(400px,34vw);pointer-events:auto}.say h3{color:inherit;font-size:clamp(60px,7.4vw,112px);line-height:.88;letter-spacing:-.03em;text-wrap:initial}
+.say ul{list-style:none;margin:26px 0 30px;font:600 24px/1.36 var(--head)}
+.say p{display:flex;align-items:center;gap:14px;line-height:1.35;font-weight:500}.say p b{font:700 72px/.9 var(--head);letter-spacing:-.02em}.say p span{max-width:21ch}.found .say p b{color:#FFB45E}
+.hold{position:absolute;right:20px;bottom:16px;width:44px;height:44px;border:0;border-radius:50%;background:#ffffffe6;cursor:pointer;display:grid;place-items:center}.hold[hidden]{display:none}
+.hold i{width:12px;height:14px;border:solid var(--navy);border-width:0 4px}.hold.off i{width:0;height:0;border:solid transparent;border-width:8px 0 8px 13px;border-left-color:var(--navy);margin-left:3px}
 /* my path: a fuse that burns as you scroll. Jobs on the left, builds on a second branch that forks off and rejoins. */
 .lanes{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:40px;font:700 24px/1.2 var(--head);color:var(--navy)}
 .path{--a:9px;--b:calc(50% + 29px);--p:1;position:relative;margin-top:14px}
@@ -75,7 +79,7 @@ a{color:var(--navy);text-underline-offset:3px;text-decoration-thickness:1.5px}
 .path::after{background:linear-gradient(#FFA51F,#FF4B1A 45%,#FF1467);clip-path:inset(0 0 calc(100% - 100%*var(--p)))}
 .twig{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}.twig path{fill:none;stroke:#c5cad9;stroke-width:4;stroke-linecap:round}.twig .lit{stroke:url(#burnt)}
 .wick{position:absolute;z-index:2;left:var(--a);top:calc(8px + (100% - 8px)*var(--p));width:0;height:0}
-.wick svg{position:absolute;width:38px;height:38px;left:-19px;top:-22px;transform:rotate(45deg)}.wick[hidden]{display:none}
+.wick svg{position:absolute;width:38px;height:38px;left:-19px;top:-41px;transform:rotate(225deg)}.wick[hidden]{display:none}
 .path li{position:relative;padding:0 0 72px 46px}
 .path li::before{content:"";box-sizing:border-box;position:absolute;z-index:1;left:9px;top:6px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--stone);border:4px solid var(--navy)}
 .path .job{grid-column:1}.path .build{grid-column:2}.path .build::before{border-color:var(--orange)}.path .tall{grid-row:span 2}
@@ -99,10 +103,10 @@ a{color:var(--navy);text-underline-offset:3px;text-decoration-thickness:1.5px}
 .lead{flex-direction:column;align-items:flex-start;gap:20px;padding:4px 0 26px}.lead h1{font-size:clamp(52px,14.6vw,96px)}.lead .btn{margin:0}
 .bar{min-height:76px}.mbtn{top:14px}.logo>svg{width:160px}
 .hero{min-height:0}.deck.on{--w:min(80vw,560px);min-height:calc(var(--w)*.625 + 190px)}.ctl{bottom:20px;gap:20px}
-.sk{grid-template-columns:minmax(0,1fr);gap:14px;padding:26px 0}.sk p{display:flex;gap:14px;align-items:center}.sk p b{margin:0;flex:none}
+#skills{padding-top:76px}#skills h2{margin-bottom:28px}.band .w{min-height:0;padding-block:44px min(112vw,520px)}.say{width:auto}.say h3{font-size:clamp(64px,19vw,120px)}.say ul{display:grid;grid-template-columns:auto auto;justify-content:start;gap:2px 26px;font-size:21px;margin:20px 0 18px}.say p b{font-size:60px}
 .lanes{display:flex;gap:26px;font-size:20px;margin-top:26px}.lanes p::before{content:"";display:inline-block;width:14px;height:14px;box-sizing:border-box;border:4px solid var(--navy);border-radius:50%;margin-right:9px}.lanes p+p::before{border-color:var(--orange)}
 .path{--b:31px}.path ol{display:block}.path li{padding:0 0 52px 56px}.path .build::before{left:31px}.path .one{display:block}.path .join,.path .tall{margin-top:44px}.path .fork{margin-top:0}
-.wick svg{width:26px;height:26px;left:-13px;top:-15px}.pics{margin-top:18px}.many .pics{grid-template-columns:1fr 1fr}.gap .what{padding:22px 24px 26px}.path .gap::before{top:28px}
+.wick svg{width:26px;height:26px;left:-13px;top:-28px}.pics{margin-top:18px}.many .pics{grid-template-columns:1fr 1fr}.gap .what{padding:22px 24px 26px}.path .gap::before{top:28px}
 .menu li a{font-size:clamp(46px,min(15vw,10.5vh),90px)}.menu .w{flex-direction:column;align-items:flex-start;gap:26px;padding-block:90px 30px}.mside{grid-template-columns:auto auto;gap:0 28px}.mside a{font-size:16px}}
 /* snippet tester */
 .test{background:#fff;border-radius:22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);box-shadow:0 1px 0 var(--line),0 24px 50px -30px #02238655}

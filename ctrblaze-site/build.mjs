@@ -82,11 +82,11 @@ const sites = [
   ['punchey', 'Punchey', 'https://www.punchey.com/', 'Payments for local businesses.', ''],
   ['beamable', 'Beamable', 'https://beamable.com/', 'Backend tools for game studios.', ''],
 ];
-// verb, skills, number, where the number comes from
+// verb, skills, number, where the number comes from, scene in static/scenes.js, what the scene shows
 const skills = [
-  ['Get found', ['Technical SEO', 'AI search', 'Structured data', 'International SEO'], '30%', 'organic growth a year at Merkle, across 15+ countries'],
-  ['Build', ['AI agents', 'Automations', 'Websites', 'SEO tools'], '25', 'agents and sub-agents built for Capykind'],
-  ['Lead', ['Roadmaps', 'Client reviews', 'Site migrations', 'Small teams'], '5', 'people on the team I led at Merkle'],
+  ['Get found', ['Technical SEO', 'AI search', 'Structured data', 'International SEO'], '30%', 'organic growth a year at Merkle, across 15+ countries', 'found', 'Search bots cross a city of web pages at night, find one client and light it up. It grows 30% taller.'],
+  ['Build', ['AI agents', 'Automations', 'Websites', 'SEO tools'], '25', 'agents and sub-agents built for Capykind', 'build', 'Five agents direct twenty smaller ones as they fly in blocks and build a capybara.'],
+  ['Lead', ['Roadmaps', 'Client reviews', 'Site migrations', 'Small teams'], '5', 'people on the team I led at Merkle', 'lead', 'One person shows a route on a board, runs ahead of a team of five and leads them up a mountain to plant a flag.'],
 ];
 // dates, title, role, one line, screenshots, kind
 // kind: job = left branch, build = right branch, one = no second branch at that time.
@@ -103,6 +103,9 @@ const path = [
   ['2021 to 2023', 'Merkle', 'SEO Product Lead', 'Led five people on SEO for sites with over a million visits a month.', [], 'job fork'],
   ['2020 to 2021', 'ContentNinja', 'Project Manager', 'SEO and web projects across four industries.', [], 'job'],
   ['2017 to 2019', 'GrowthClub', 'SEO Content & Outreach Manager', '1M+ search impressions from content and links.', [], 'one join'],
+  ['Sep 2018 to Sep 2019', 'Hapiens', 'Growth', 'Grew a trivia community to 10,000+ followers on WhatsApp and Instagram.', [], 'one'],
+  ['Sep 2017 to Sep 2018', 'TechWyse', 'SEO', 'SEO at a digital marketing agency.', [], 'one'],
+  ['Jul 2016 to May 2017', 'Sutherland', '', 'My first job after college.', [], 'one'],
   ['2012 to 2016', 'Mahatma Gandhi University', 'B.Tech, Electronics & Communication', 'Where it started, in Kerala.', [], 'one'],
 ];
 
@@ -194,7 +197,7 @@ pages.push({
 <div class="ctl" hidden><button type="button" id="prev" aria-label="Previous site"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4L7 12l8 8"/></svg></button><button type="button" id="next" aria-label="Next site"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button></div></section></header>
 <main id="main">
 <p class="w note shots">Screenshots from December 2026. Some sites have changed since I worked on them.</p>
-<section class="w sec" id="skills"><h2>What I'm good at</h2>${skills.map(([v, list, num, src]) => `<div class="sk"><h3>${v}</h3><ul>${list.map(x => `<li>${x}</li>`).join('')}</ul><p><b>${num}</b>${src}</p></div>`).join('')}</section>
+<section id="skills"><h2 class="w">What I'm good at</h2>${skills.map(([v, list, num, src, scene, alt]) => `<div class="band ${scene}"><canvas data-scene="${scene}" role="img" aria-label="${alt}"></canvas><div class="w"><div class="say"><h3>${v}</h3><ul>${list.map(x => `<li>${x}</li>`).join('')}</ul><p><b>${num}</b> <span>${src}</span></p></div></div><button class="hold" type="button" aria-label="Pause animations" hidden><i aria-hidden="true"></i></button></div>`).join('')}</section>
 <section class="w sec" id="path"><h2>My path</h2><div class="lanes"><p>Jobs</p><p>Builds</p></div><div class="path" id="fuse"><div class="wick" aria-hidden="true"><svg><use href="#mark"/></svg></div><ol>${path.map(([when, n, role, line, pics, kind]) => `<li class="${kind}${pics.length > 1 ? ' many' : ''}"><div class="what"><p class="when">${when}</p><h3>${n}</h3>${role ? `<p class="role">${role}</p>` : ''}<p>${line}</p></div>${pics.length ? `<div class="pics">${pics.map(f => shot(f, `${nameOf(f)} website`, ' loading="lazy"')).join('')}</div>` : ''}</li>`).join('')}</ol></div></section>
 <section class="w sec" id="tools"><h2>Free tools</h2>
 <div class="trio"><a class="tl ice" href="${L('tools/snippet-tester/')}"><h3>Snippet Tester</h3><p>See where Google cuts your title.</p></a>${tools.map(t => `<a class="tl ${t.tone}" href="${t.live ? ext(t) : L(`tools/${t.slug}/`)}"><h3>${t.name}</h3><p>${t.short}</p></a>`).join('')}</div></section>

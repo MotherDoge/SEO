@@ -26,3 +26,5 @@ To go back, restore `.htaccess` and delete `index.html` from `public_html`.
 
 ## Add Search Blitz
 Put the game in `static/search-blitz-game/` with an `index.html`, then set `BLITZ_READY` to `true` in `build.mjs`.
+
+`static/scenes.js` draws the three animations in "What I'm good at". Add `?at=8` to the page address to freeze them at second 8 and check a frame.

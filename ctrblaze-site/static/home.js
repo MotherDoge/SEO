@@ -39,6 +39,8 @@ ul.addEventListener('click', e => { const i = li.indexOf(e.target.closest('li'))
 new ResizeObserver(() => { W = li[0].offsetWidth; place(); }).observe(deck);
 W = li[0].offsetWidth; place(); go(0);
 
+import('./scenes.js').then(m => m.default($('skills'), calm.matches)).catch(e => console.warn('Scenes off:', e));
+
 // Timeline fuse. The left line is plain CSS; the second branch is drawn here because its curves depend on the layout.
 const fuse = $('fuse'), ns = 'http://www.w3.org/2000/svg'; let q = 0, twigs = [], H = 0;
 const svg = document.createElementNS(ns, 'svg'); svg.setAttribute('class', 'twig'); svg.setAttribute('aria-hidden', 'true'); fuse.prepend(svg);
@@ -61,7 +63,7 @@ const burn = () => {
   for (const t of twigs) {
     let lo = 0, hi = t.len; if (y <= t.y0) hi = 0; else if (y >= t.y1) lo = hi; else for (let i = 0; i < 13; i++) { const m = (lo + hi) / 2; t.lit.getPointAtLength(m).y < y ? lo = m : hi = m; }
     t.lit.style.visibility = hi ? '' : 'hidden'; t.lit.style.strokeDasharray = `${hi} ${t.len + 9}`; t.wick.hidden = y < t.y0 || y >= t.y1;
-    if (!t.wick.hidden) { const at = t.lit.getPointAtLength(hi); t.wick.style.cssText = `left:${at.x}px;top:${at.y}px`; }
+    if (!t.wick.hidden) { const at = t.lit.getPointAtLength(hi); const up = t.lit.getPointAtLength(Math.max(0, hi - 6)); t.wick.style.cssText = `left:${at.x}px;top:${at.y}px;transform:rotate(${Math.atan2(up.x - at.x, at.y - up.y)}rad)`; }
   }
 };
 addEventListener('scroll', () => { q ||= requestAnimationFrame(burn); }, { passive: true });
